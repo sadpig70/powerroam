@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "powerroam"
+version = "0.1.0"
+description = "PowerRoam: the ground PoC of ComputeFollowsPower — dispatch latency-tolerant jobs to the cheapest-power node within their latency budget and verdict whether the power arbitrage beats the movement cost."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "IdeaFirst" }]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["compute-follows-power", "roaming-compute", "latency-budget", "power-arbitrage", "scheduler", "edge-compute", "energy", "direction-reversal", "audit"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: System :: Distributed Computing",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/sadpig70/powerroam"
+Repository = "https://github.com/sadpig70/powerroam"
+Issues = "https://github.com/sadpig70/powerroam/issues"
+
+[project.scripts]
+powerroam = "powerroam.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

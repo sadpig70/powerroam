@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="power" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4ade80"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="leo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#64748b"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="380" fill="url(#bg)"/>
+
+  <text x="40" y="58" fill="#f8fafc" font-size="34" font-weight="700">PowerRoam</text>
+  <text x="40" y="88" fill="#94a3b8" font-size="16">Compute chases power — the ground PoC of ComputeFollowsPower (IDEA-001)</text>
+
+  <!-- reversal banner -->
+  <rect x="40" y="112" width="880" height="40" rx="8" fill="#334155" stroke="#475569"/>
+  <text x="60" y="137" fill="#e2e8f0" font-size="14" font-weight="600">L1 reversal: power → compute  becomes  compute → power   ·   L17: grid-lead-time → latency budget</text>
+
+  <!-- jobs -->
+  <rect x="40" y="172" width="260" height="92" rx="10" fill="#1e293b" stroke="#64748b"/>
+  <text x="60" y="198" fill="#f8fafc" font-size="16" font-weight="700">Batch jobs</text>
+  <text x="60" y="222" fill="#cbd5e1" font-size="13">latency-tolerant work</text>
+  <text x="60" y="242" fill="#94a3b8" font-size="12">each carries a latency budget (ms)</text>
+
+  <!-- dispatcher -->
+  <rect x="320" y="172" width="280" height="92" rx="10" fill="#0c2a3a" stroke="#38bdf8"/>
+  <text x="340" y="198" fill="#7dd3fc" font-size="16" font-weight="700">Latency-budget dispatcher</text>
+  <text x="340" y="222" fill="#cbd5e1" font-size="13">reachable nodes within budget</text>
+  <text x="340" y="242" fill="#cbd5e1" font-size="13">→ cheapest power net of move cost</text>
+
+  <!-- power nodes -->
+  <rect x="620" y="172" width="300" height="92" rx="10" fill="#0c3320" stroke="url(#power)"/>
+  <text x="640" y="198" fill="#86efac" font-size="16" font-weight="700">Power nodes (ground)</text>
+  <text x="640" y="222" fill="#cbd5e1" font-size="13">hydro · curtailed solar · coastal wind</text>
+  <text x="640" y="242" fill="#94a3b8" font-size="12">cheapest power wins the job</text>
+
+  <!-- leo gated -->
+  <rect x="620" y="280" width="300" height="40" rx="8" fill="#1e293b" stroke="url(#leo)"/>
+  <text x="640" y="305" fill="#94a3b8" font-size="13">LEO nodes — gated off until feasible (R1: allow_leo = false)</text>
+
+  <!-- envelope verdict -->
+  <rect x="40" y="280" width="540" height="40" rx="8" fill="#3a2a0c" stroke="#f59e0b"/>
+  <text x="60" y="305" fill="#fcd34d" font-size="13" font-weight="600">economic envelope: power arbitrage &gt; move cost?  →  viable / marginal / blocked</text>
+
+  <text x="40" y="358" fill="#64748b" font-size="12">feasibility-first  ·  deterministic, auditable  ·  simulates &amp; flags — does not run jobs</text>
+</svg>

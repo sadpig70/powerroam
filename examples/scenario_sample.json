@@ -1,0 +1,86 @@
+{
+  "policy": {
+    "min_arbitrage_margin": 0.1,
+    "max_latency_ms": 1000.0,
+    "allow_leo": false,
+    "enforce_capacity": true
+  },
+  "nodes": [
+    {
+      "node_id": "hydro-north",
+      "name": "Hydro surplus (north)",
+      "power_price": 0.02,
+      "capacity_units": 1000.0,
+      "latency_ms": 30.0,
+      "move_cost_per_unit": 0.005,
+      "is_leo": false
+    },
+    {
+      "node_id": "solar-desert",
+      "name": "Curtailed solar (desert)",
+      "power_price": 0.01,
+      "capacity_units": 800.0,
+      "latency_ms": 120.0,
+      "move_cost_per_unit": 0.008,
+      "is_leo": false
+    },
+    {
+      "node_id": "wind-coast",
+      "name": "Coastal wind (low latency)",
+      "power_price": 0.03,
+      "capacity_units": 500.0,
+      "latency_ms": 15.0,
+      "move_cost_per_unit": 0.004,
+      "is_leo": false
+    },
+    {
+      "node_id": "leo-alpha",
+      "name": "LEO node alpha (gated off)",
+      "power_price": 0.005,
+      "capacity_units": 2000.0,
+      "latency_ms": 600.0,
+      "move_cost_per_unit": 0.02,
+      "is_leo": true
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "train-batch",
+      "name": "Overnight training batch",
+      "compute_units": 200.0,
+      "latency_budget_ms": 500.0,
+      "baseline_price": 0.05
+    },
+    {
+      "job_id": "render-job",
+      "name": "Frame render",
+      "compute_units": 150.0,
+      "latency_budget_ms": 100.0,
+      "baseline_price": 0.05
+    },
+    {
+      "job_id": "lowlat-infer",
+      "name": "Latency-tight inference",
+      "compute_units": 100.0,
+      "latency_budget_ms": 20.0,
+      "baseline_price": 0.05
+    },
+    {
+      "job_id": "big-batch",
+      "name": "Large latency-tolerant batch",
+      "compute_units": 500.0,
+      "latency_budget_ms": 800.0,
+      "baseline_price": 0.05
+    },
+    {
+      "job_id": "thin-job",
+      "name": "Cheap-baseline job (thin arbitrage)",
+      "compute_units": 100.0,
+      "latency_budget_ms": 500.0,
+      "baseline_price": 0.019
+    }
+  ],
+  "metadata": {
+    "schema_version": "powerroam.scenario.v0.1"
+  }
+}
